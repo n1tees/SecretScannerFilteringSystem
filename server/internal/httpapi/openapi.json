@@ -1,0 +1,361 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Оркестратор каскадной фильтрации",
+    "version": "1.2.0",
+    "description": "Прием SARIF, каскад heuristic -> ML -> LLM, сохранение в Postgres, чтение результатов по scan_run / finding и фиксация экспертного решения.\n\nАутентификация: заголовок X-API-Key, если задан SERVER_API_KEY. Исключение: GET /api/health.\n\nQuery mode для POST /api/analyze: test | prod."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:9000",
+      "description": "Docker Compose (проброс SERVER_PORT)"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Служебное",
+      "description": "Проверка работоспособности"
+    },
+    {
+      "name": "Каскад",
+      "description": "Запуск пайплайна и чтение результатов"
+    },
+    {
+      "name": "Экспертная проверка",
+      "description": "Ручная фиксация итогового решения по находке"
+    }
+  ],
+  "paths": {
+    "/api/health": {
+      "get": {
+        "tags": ["Служебное"],
+        "summary": "Health check",
+        "operationId": "health",
+        "responses": {
+          "200": {
+            "description": "Сервис доступен",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "status": {
+                      "type": "string",
+                      "example": "ok"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/analyze": {
+      "post": {
+        "tags": ["Каскад"],
+        "summary": "Анализ SARIF (heuristic -> ML -> LLM)",
+        "operationId": "analyzeSarif",
+        "security": [{ "ApiKeyAuth": [] }],
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": ["test", "prod"],
+              "default": "test"
+            },
+            "description": "Режим извлечения контекста кода"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "description": "Документ SARIF 2.1"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Результаты по каждой находке и scan_run_id",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AnalyzeResponse" }
+              }
+            }
+          },
+          "400": { "description": "Пустое тело или невалидный JSON" },
+          "401": { "description": "Неверный или отсутствующий API key" },
+          "422": { "description": "Ошибка нормализации SARIF" },
+          "502": { "description": "Ошибка downstream-сервиса" }
+        }
+      }
+    },
+    "/api/scan-runs/{id}": {
+      "get": {
+        "tags": ["Каскад"],
+        "summary": "Сводка прогона и все находки",
+        "operationId": "getScanRun",
+        "security": [{ "ApiKeyAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "UUID запуска анализа"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Метаданные scan_run и массив results",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ScanRunResponse" }
+              }
+            }
+          },
+          "400": { "description": "Некорректный UUID" },
+          "401": { "description": "Неверный или отсутствующий API key" },
+          "404": { "description": "scan_run не найден" }
+        }
+      }
+    },
+    "/api/findings/{id}": {
+      "get": {
+        "tags": ["Каскад"],
+        "summary": "Одна находка со stage_results и final",
+        "operationId": "getFinding",
+        "security": [{ "ApiKeyAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "UUID находки"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Полный результат по находке",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AnalyzeResult" }
+              }
+            }
+          },
+          "400": { "description": "Некорректный UUID" },
+          "401": { "description": "Неверный или отсутствующий API key" },
+          "404": { "description": "finding не найден" }
+        }
+      }
+    },
+    "/api/findings/{id}/manual-decision": {
+      "post": {
+        "tags": ["Экспертная проверка"],
+        "summary": "Фиксация экспертного решения по находке",
+        "operationId": "applyManualDecision",
+        "security": [{ "ApiKeyAuth": [] }],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            },
+            "description": "UUID находки"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/ManualDecisionRequest" },
+              "example": {
+                "final_verdict": "FP",
+                "final_confidence": 1,
+                "explanation": "Эксперт подтвердил ложноположительное срабатывание",
+                "reviewer": "security_engineer"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Обновленный результат по находке",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AnalyzeResult" }
+              }
+            }
+          },
+          "400": { "description": "Неверный id или невалидный JSON" },
+          "401": { "description": "Неверный или отсутствующий API key" },
+          "404": { "description": "finding не найден" },
+          "422": { "description": "Некорректный final_verdict или confidence" }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "ApiKeyAuth": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "Значение переменной окружения SERVER_API_KEY на сервере"
+      }
+    },
+    "schemas": {
+      "AnalyzeResponse": {
+        "type": "object",
+        "properties": {
+          "scan_run_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/AnalyzeResult" }
+          }
+        }
+      },
+      "ScanRunResponse": {
+        "type": "object",
+        "properties": {
+          "scan_run": { "$ref": "#/components/schemas/ScanRunSummary" },
+          "results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/AnalyzeResult" }
+          }
+        }
+      },
+      "ScanRunSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "source": { "type": "string" },
+          "status": { "type": "string" },
+          "created_at": { "type": "string" },
+          "updated_at": { "type": "string" },
+          "total_findings": { "type": "integer" },
+          "total_tp": { "type": "integer" },
+          "total_fp": { "type": "integer" },
+          "total_review": { "type": "integer" }
+        }
+      },
+      "AnalyzeResult": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "Fingerprint": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "file_path": { "type": "string" },
+          "startLine": { "type": "integer" },
+          "final": { "$ref": "#/components/schemas/FinalDecision" },
+          "stage_results": {
+            "type": "array",
+            "items": { "$ref": "#/components/schemas/StageEnvelope" }
+          }
+        }
+      },
+      "FinalDecision": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "string" },
+          "final_verdict": {
+            "type": "string",
+            "enum": ["TP", "FP", "REVIEW"]
+          },
+          "final_confidence": {
+            "type": "number",
+            "format": "double",
+            "nullable": true
+          },
+          "decision_source": {
+            "type": "string",
+            "enum": ["heuristic", "ml", "llm", "manual"]
+          },
+          "requires_human_review": { "type": "boolean" },
+          "explanation": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ManualDecisionRequest": {
+        "type": "object",
+        "required": ["final_verdict"],
+        "properties": {
+          "final_verdict": {
+            "type": "string",
+            "enum": ["TP", "FP", "REVIEW"],
+            "description": "Экспертный итоговый вердикт"
+          },
+          "final_confidence": {
+            "type": "number",
+            "format": "double",
+            "minimum": 0,
+            "maximum": 1,
+            "nullable": true
+          },
+          "explanation": {
+            "type": "string",
+            "nullable": true
+          },
+          "reviewer": {
+            "type": "string",
+            "nullable": true,
+            "description": "Идентификатор или имя эксперта"
+          }
+        }
+      },
+      "StageEnvelope": {
+        "type": "object",
+        "properties": {
+          "stage": {
+            "type": "string",
+            "enum": ["heuristic", "ml", "llm"]
+          },
+          "payload": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "started_at": {
+            "type": "string",
+            "nullable": true
+          },
+          "finished_at": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string" },
+          "details": {}
+        }
+      }
+    }
+  }
+}

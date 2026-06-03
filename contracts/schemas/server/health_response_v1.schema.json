@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server/health_response_v1.schema.json",
+  "title": "HealthResponseDTOv1",
+  "type": "object",
+  "required": ["status"],
+  "properties": {
+    "status": { "type": "string", "enum": ["ok"] }
+  },
+  "additionalProperties": false
+}
+

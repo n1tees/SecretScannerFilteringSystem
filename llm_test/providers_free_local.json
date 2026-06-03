@@ -1,0 +1,28 @@
+{
+  "providers": [
+    {
+      "name": "gemini-1.5-flash",
+      "type": "gemini_genai_sdk",
+      "api_key_env": "GEMINI_API_KEY",
+      "model": "gemini-3-flash-preview"
+    },
+    {
+      "name": "gigachat",
+      "type": "gigachat_sdk",
+      "api_key_env": "GIGACHAT_CREDENTIALS"
+    },
+    {
+      "name": "ollama_deepseek-coder-v2:lite",
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "deepseek-coder-v2:lite"
+    },
+    {
+      "name": "ollama_deepseek_r1_8b",
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "deepseek-r1:8b"
+    }
+  ]
+}
+

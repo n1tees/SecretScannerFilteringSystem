@@ -1,0 +1,56 @@
+# Local configuration and secrets
+.env
+.env.*
+**/.env
+**/.env.*
+!*.env.example
+!**/.env.example
+
+# Python/cache/build artifacts
+**/__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Go build artifacts
+server/bin/
+**/*.exe
+coverage.out
+
+# Docker/local output
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+
+# LLM provider local keys and generated provider reports
+llm_test/.env
+llm_test/results*/
+
+# Test datasets with intentionally realistic-looking secrets.
+# They are useful locally, but GitHub push protection treats them as real credentials.
+dataset/annotated/*.sarif.json
+dataset/unannotated/*.sarif.json
+dataset/final_eval/*.sarif.json
+dataset/final_eval/*emulation*.json
+dataset/source_code_emulation.json
+llm_test/sample_annotated.sarif.json
+llm_test/packs/*.sarif.json
+
+# Generated evaluation outputs
+dataset/final_eval/pipeline_run*.json
+
+# ML datasets may contain values derived from secret-scanning examples.
+# Keep model artifacts and training scripts, but do not publish raw CSV datasets by default.
+ml/data/*.csv
+ml/data/*.json
+
+# Local/archived notes
+_archive/
+appendix_code_listings.md
+chapter4*.txt
+_diplom_from_docx.txt

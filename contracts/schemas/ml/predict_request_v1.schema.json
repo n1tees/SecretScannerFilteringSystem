@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ml/predict_request_v1.schema.json",
+  "title": "MLPredictRequestDTOv1",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": ["id", "ruleId", "file_path", "startLine", "Match", "heuristic"],
+    "properties": {
+      "id": { "type": "string" },
+      "ruleId": { "type": "string" },
+      "file_path": { "type": "string" },
+      "startLine": { "type": "integer", "minimum": 1 },
+      "Secret": { "type": ["string", "null"] },
+      "Match": { "type": "string" },
+      "Entropy": { "type": ["number", "null"] },
+      "heuristic": {
+        "type": "object",
+        "required": ["signals", "confidence_level"],
+        "properties": {
+          "signals": { "type": "array", "items": { "$ref": "../heuristic/signal_v1.schema.json" } },
+          "heuristic_score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+          "confidence_level": { "type": "string", "enum": ["high_fp", "high_tp", "uncertain"] }
+        },
+        "additionalProperties": false
+      }
+    },
+    "additionalProperties": false
+  }
+}
+

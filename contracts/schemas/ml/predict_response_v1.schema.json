@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ml/predict_response_v1.schema.json",
+  "title": "MLPredictResponseDTOv1",
+  "type": "object",
+  "required": ["results"],
+  "properties": {
+    "results": { "type": "array", "items": { "$ref": "./result_v1.schema.json" } }
+  },
+  "additionalProperties": false
+}
+

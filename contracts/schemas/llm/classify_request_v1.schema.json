@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "llm/classify_request_v1.schema.json",
+  "title": "LLMClassifyRequestDTOv1",
+  "type": "object",
+  "required": ["findings"],
+  "properties": {
+    "findings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "ruleId", "file_path", "startLine", "Match", "code_context", "heuristic", "ml"],
+        "properties": {
+          "id": { "type": "string" },
+          "ruleId": { "type": "string" },
+          "file_path": { "type": "string" },
+          "startLine": { "type": "integer", "minimum": 1 },
+          "Secret": { "type": ["string", "null"] },
+          "Match": { "type": "string" },
+          "Entropy": { "type": ["number", "null"] },
+          "code_context": { "$ref": "../common/code_context_v1.schema.json" },
+          "heuristic": { "$ref": "../heuristic/result_v1.schema.json" },
+          "ml": {
+            "type": "object",
+            "required": ["ml_verdict", "ml_confidence"],
+            "properties": {
+              "ml_verdict": { "type": "string", "enum": ["TP", "FP", "UNKNOWN"] },
+              "ml_confidence": { "type": "number", "minimum": 0, "maximum": 1 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}
+

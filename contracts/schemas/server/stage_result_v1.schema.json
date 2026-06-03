@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server/stage_result_v1.schema.json",
+  "title": "StageResultEnvelopeDTOv1",
+  "type": "object",
+  "required": ["stage", "payload"],
+  "properties": {
+    "stage": { "type": "string", "enum": ["heuristic", "ml", "llm"] },
+    "payload": {
+      "oneOf": [
+        { "$ref": "../heuristic/result_v1.schema.json" },
+        { "$ref": "../ml/result_v1.schema.json" },
+        { "$ref": "../llm/result_v1.schema.json" }
+      ]
+    },
+    "started_at": { "type": ["string", "null"], "description": "RFC3339 timestamp" },
+    "finished_at": { "type": ["string", "null"], "description": "RFC3339 timestamp" }
+  },
+  "additionalProperties": false
+}
+

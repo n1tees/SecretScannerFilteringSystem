@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "ml/result_v1.schema.json",
+  "title": "MLResultDTOv1",
+  "type": "object",
+  "required": ["id", "ml_verdict", "ml_confidence", "next_stage"],
+  "properties": {
+    "id": { "type": "string" },
+    "ml_verdict": { "type": "string", "enum": ["TP", "FP", "UNKNOWN"] },
+    "ml_confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+    "next_stage": { "type": "string", "enum": ["stop", "llm"] }
+  },
+  "additionalProperties": false
+}
+

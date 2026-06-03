@@ -1,0 +1,125 @@
+{
+  "providers": [
+    {
+      "name": "aitunnel_gpt-4.1-mini",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "gpt-4.1-mini",
+      "skip_models_endpoint": true,
+      "include_in_batch5": true,
+      "min_delay_s": 0.3
+    },
+    {
+      "name": "aitunnel_gpt-4.1",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "gpt-4.1",
+      "skip_models_endpoint": true,
+      "include_in_batch5": true,
+      "min_delay_s": 0.3
+    },
+    {
+      "name": "aitunnel_deepseek-v4-flash",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "deepseek-v4-flash",
+      "skip_models_endpoint": true,
+      "include_in_batch5": true,
+      "min_delay_s": 0.3
+    },
+    {
+      "name": "aitunnel_qwen3.6-35b-a3b",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "qwen3.6-35b-a3b",
+      "skip_models_endpoint": true,
+      "include_in_batch5": true,
+      "min_delay_s": 0.3
+    },
+    {
+      "name": "aitunnel_gpt-4o",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "gpt-4o",
+      "skip_models_endpoint": true,
+      "include_in_batch5": true,
+      "min_delay_s": 0.3
+    },
+    {
+      "name": "aitunnel_deepseek-v4-pro",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "deepseek-v4-pro",
+      "skip_models_endpoint": true,
+      "include_in_batch5": true,
+      "min_delay_s": 0.3
+    },
+    {
+      "name": "aitunnel_claude-sonnet-4.6",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "claude-sonnet-4.6",
+      "skip_models_endpoint": true,
+      "include_in_batch_new3": true,
+      "min_delay_s": 0.5
+    },
+    {
+      "name": "aitunnel_llama-4-maverick",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "llama-4-maverick",
+      "skip_models_endpoint": true,
+      "include_in_batch_new3": true,
+      "min_delay_s": 0.5
+    },
+    {
+      "name": "aitunnel_mistral-small-2603",
+      "type": "openai_compatible",
+      "base_url": "https://api.aitunnel.ru/v1",
+      "api_key_env": "AITUNNEL_API_KEY",
+      "model": "mistral-small-2603",
+      "skip_models_endpoint": true,
+      "include_in_batch_new3": true,
+      "min_delay_s": 0.5
+    },
+    {
+      "name": "gemini-1.5-flash",
+      "type": "gemini_genai_sdk",
+      "api_key_env": "GEMINI_API_KEY",
+      "model": "gemini-3-flash-preview"
+    },
+    {
+      "name": "gigachat",
+      "type": "gigachat_sdk",
+      "api_key_env": "GIGACHAT_CREDENTIALS"
+    },
+    {
+      "name": "groq_llama",
+      "type": "openai_compatible",
+      "base_url": "https://api.groq.com/openai/v1",
+      "api_key_env": "LLM_API_KEY_GROQ",
+      "model": "llama-3.3-70b-versatile"
+    },
+    {
+      "name": "ollama_deepseek-coder-v2:lite",
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "deepseek-coder-v2:lite"
+    },
+    {
+      "name": "ollama_deepseek_r1_8b",
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "deepseek-r1:8b"
+    }
+  ]
+}
+

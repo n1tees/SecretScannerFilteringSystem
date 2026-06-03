@@ -1,0 +1,53 @@
+services:
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${DB_USER:-mws}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-mws}
+      POSTGRES_DB: ${DB_NAME:-mws_ai}
+    ports:
+      - "${HOST_DB_PORT:-5433}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ../db/init.sql:/docker-entrypoint-initdb.d/00_init.sql:ro
+    restart: unless-stopped
+
+  server:
+    build:
+      context: ../server
+    env_file:
+      - ./.env
+    ports:
+      - "${SERVER_PORT:-9000}:9000"
+    volumes:
+      - ../dataset:/app/dev/dataset:ro
+    depends_on:
+      - postgres
+      - heuristic
+      - ml
+      - llm
+
+  heuristic:
+    build:
+      context: ../heuristic
+    ports:
+      - "8080:8080"
+
+  ml:
+    build:
+      context: ../ml
+    env_file:
+      - ./.env
+    ports:
+      - "5000:5000"
+
+  llm:
+    build:
+      context: ../llm
+    env_file:
+      - ./.env
+    ports:
+      - "8000:8000"
+
+volumes:
+  pgdata:

@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server/analyze_response_v1.schema.json",
+  "title": "ServerAnalyzeResponseDTOv1",
+  "type": "object",
+  "required": ["results"],
+  "properties": {
+    "results": { "type": "array", "items": { "$ref": "./analyze_result_v1.schema.json" } }
+  },
+  "additionalProperties": false
+}
+

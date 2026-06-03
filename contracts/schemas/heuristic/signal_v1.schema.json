@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "heuristic/signal_v1.schema.json",
+  "title": "HeuristicSignalDTOv1",
+  "type": "object",
+  "required": ["name", "direction", "intensity", "weight_id"],
+  "properties": {
+    "name": {
+      "type": "string",
+      "enum": [
+        "path_test_demo",
+        "low_entropy",
+        "too_short",
+        "high_entropy",
+        "key_like",
+        "repeated_patterns"
+      ]
+    },
+    "direction": { "type": "string", "enum": ["positive", "negative"] },
+    "intensity": { "type": "number", "minimum": 0 },
+    "weight_id": { "type": "string", "enum": ["w1", "w2", "w3", "w4", "w5", "w6"] },
+    "score": { "type": ["number", "null"] }
+  },
+  "additionalProperties": false
+}
+

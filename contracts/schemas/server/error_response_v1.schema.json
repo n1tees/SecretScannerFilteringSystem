@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server/error_response_v1.schema.json",
+  "title": "ErrorResponseDTOv1",
+  "type": "object",
+  "required": ["error"],
+  "properties": {
+    "error": { "type": "string" },
+    "details": { "type": ["object", "array", "string", "number", "boolean", "null"] }
+  },
+  "additionalProperties": false
+}
+

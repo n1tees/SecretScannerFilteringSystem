@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "decision/final_decision_v1.schema.json",
+  "title": "FinalDecisionDTOv1",
+  "type": "object",
+  "required": ["id", "final_verdict", "decision_source", "requires_human_review"],
+  "properties": {
+    "id": { "type": "string" },
+    "final_verdict": { "type": "string", "enum": ["TP", "FP", "REVIEW"] },
+    "final_confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "decision_source": { "type": "string", "enum": ["heuristic", "ml", "llm", "manual"] },
+    "requires_human_review": { "type": "boolean" },
+    "explanation": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}
+

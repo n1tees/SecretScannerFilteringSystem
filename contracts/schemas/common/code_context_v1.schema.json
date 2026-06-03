@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/code_context_v1.schema.json",
+  "title": "CodeContextDTOv1",
+  "type": "object",
+  "required": ["snippet_start_line", "snippet_end_line", "lines"],
+  "properties": {
+    "snippet_start_line": { "type": "integer", "minimum": 1 },
+    "snippet_end_line": { "type": "integer", "minimum": 1 },
+    "lines": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+  },
+  "additionalProperties": false
+}
+

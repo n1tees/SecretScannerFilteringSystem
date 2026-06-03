@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common/finding_v1.schema.json",
+  "title": "FindingDTOv1",
+  "type": "object",
+  "required": ["id", "Fingerprint", "ruleId", "file_path", "startLine", "Match"],
+  "properties": {
+    "id": { "type": "string", "minLength": 8 },
+    "Fingerprint": { "type": "string", "minLength": 8 },
+    "ruleId": { "type": "string", "minLength": 1 },
+    "file_path": { "type": "string", "minLength": 1 },
+    "startLine": { "type": "integer", "minimum": 1 },
+    "endLine": { "type": ["integer", "null"], "minimum": 1 },
+    "startColumn": { "type": ["integer", "null"], "minimum": 1 },
+    "endColumn": { "type": ["integer", "null"], "minimum": 1 },
+
+    "Secret": { "type": ["string", "null"] },
+    "Match": { "type": "string", "minLength": 1 },
+    "Entropy": { "type": ["number", "null"] },
+    "Tags": { "type": ["array", "null"], "items": { "type": "string" } },
+    "SymlinkFile": { "type": ["string", "null"] },
+
+    "Commit": { "type": ["string", "null"] },
+    "Author": { "type": ["string", "null"] },
+    "Email": { "type": ["string", "null"] },
+    "Date": { "type": ["string", "null"] },
+    "Message": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}
+

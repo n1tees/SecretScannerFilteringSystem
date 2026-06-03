@@ -1,0 +1,58 @@
+{
+  "version": "v1",
+  "train_rows": 5610,
+  "test_rows": 400,
+  "train_sources": [
+    "dev\\ml\\data\\legacy_dataset_v1_train_5000.csv",
+    "dev\\ml\\data\\synthetic_dataset_v1_train.csv"
+  ],
+  "feature_cols": [
+    "ctx_has_key",
+    "ctx_has_pass",
+    "ctx_has_secret",
+    "ctx_has_token",
+    "entropy",
+    "file_ext",
+    "has_prefix_aws_akid",
+    "has_prefix_github",
+    "has_prefix_slack",
+    "heuristic_score",
+    "match_len",
+    "path_has_ci",
+    "path_has_docs",
+    "path_has_env",
+    "path_has_example",
+    "path_has_test",
+    "ruleId",
+    "secret_base64_ratio",
+    "secret_digit_ratio",
+    "secret_has_url",
+    "secret_len",
+    "secret_letter_ratio",
+    "secret_special_chars",
+    "secret_special_ratio",
+    "secret_upper_ratio",
+    "sig_high_entropy",
+    "sig_key_like",
+    "sig_low_entropy",
+    "sig_path_test_demo",
+    "sig_repeated_patterns",
+    "sig_too_short",
+    "startLine"
+  ],
+  "cat_cols": [
+    "ruleId",
+    "file_ext"
+  ],
+  "best_threshold": {
+    "thr": 0.49999999999999994,
+    "tp": 188,
+    "fn": 0,
+    "fp": 5,
+    "tn": 207,
+    "recall": 1.0,
+    "precision": 0.9740932642487047,
+    "accuracy": 0.9875,
+    "score": 1010.728432642487
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "providers": [
+    {
+      "name": "ollama_deepseek-coder-v2:lite",
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "deepseek-coder-v2:lite"
+    },
+    {
+      "name": "ollama_deepseek_r1_8b",
+      "type": "ollama",
+      "base_url": "http://localhost:11434",
+      "model": "deepseek-r1:8b"
+    }
+  ]
+}
+

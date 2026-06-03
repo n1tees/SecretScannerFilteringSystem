@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "heuristic/result_v1.schema.json",
+  "title": "HeuristicResultDTOv1",
+  "type": "object",
+  "required": ["id", "signals", "confidence_level", "heuristic_verdict"],
+  "properties": {
+    "id": { "type": "string" },
+    "signals": { "type": "array", "items": { "$ref": "./signal_v1.schema.json" } },
+    "heuristic_score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "confidence_level": { "type": "string", "enum": ["high_fp", "high_tp", "uncertain"] },
+    "heuristic_verdict": { "type": "string", "enum": ["FP", "TP", "UNKNOWN"] },
+    "explanation": { "type": ["string", "null"] }
+  },
+  "additionalProperties": false
+}
+

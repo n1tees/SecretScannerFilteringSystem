@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "server/analyze_result_v1.schema.json",
+  "title": "ServerAnalyzeResultDTOv1",
+  "type": "object",
+  "required": ["id", "final", "stage_results"],
+  "properties": {
+    "id": { "type": "string" },
+    "final": { "$ref": "../decision/final_decision_v1.schema.json" },
+    "stage_results": {
+      "type": "array",
+      "items": { "$ref": "./stage_result_v1.schema.json" }
+    }
+  },
+  "additionalProperties": false
+}
+
